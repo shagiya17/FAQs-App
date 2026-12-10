@@ -1,0 +1,62 @@
+﻿@model List<FAQs_App.Models.FAQ>
+@{
+    ViewBag.Title = "FAQs";
+}
+
+<div class="row">
+    <div class="offset-sm-3 col-sm-9">
+        <nav class="navbar navbar-expand-md navbar-light mb-3">
+            <a class="navbar-brand" asp-action="Index" asp-route-topic="" asp-route-category="">All FAQs</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+                    aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto">
+                    @foreach (FAQs_App.Models.Topic t in ViewBag.Topics)
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-action="Index"
+                               asp-route-topic="@t.TopicId"
+                               asp-route-category="@ViewBag.SelectedCategory">@t.Name</a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </nav>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-sm-3">
+        <div class="list-group mb-3">
+            @foreach (FAQs_App.Models.Category c in ViewBag.Categories)
+            {
+                <a class="list-group-item"
+                   asp-action="Index"
+                   asp-route-topic="@ViewBag.SelectedTopic"
+                   asp-route-category="@c.CategoryId">@c.Name</a>
+            }
+        </div>
+    </div>
+
+    <div class="col-sm-9">
+        <ul class="list-group">
+            @foreach (FAQs_App.Models.FAQ faq in Model)
+            {
+                <li class="list-group-item">
+                    <div class="row pb-3">
+                        <div class="col">
+                            <b class="me-2">@faq.Question</b> @faq.Answer
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col">Topic: @faq.Topic.Name</div>
+                        <div class="col">Category: @faq.Category.Name</div>
+                    </div>
+                </li>
+            }
+        </ul>
+    </div>
+</div>

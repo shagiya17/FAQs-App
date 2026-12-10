@@ -59,8 +59,8 @@ Before running this project locally, ensure you have the following installed:
 1. **Clone the repository:**
 
    ```
-   git clone https://github.com/shagiya17/faqs-app.git
-   cd faqs-app
+   git clone https://github.com/shagiya17/FAQs-App.git
+   cd FAQs-App
    
    ```
 
